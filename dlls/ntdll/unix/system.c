@@ -2651,6 +2651,11 @@ static void get_performance_info( SYSTEM_PERFORMANCE_INFORMATION *info )
          * is less than the phone's free memory (virtual_ios.c). */
         extern unsigned long long ios_avail_phys( unsigned long long host_free );
         freeram = ios_avail_phys( freeram );
+        /* the swap tier's file is the page file (virtual_ios.c ios_page_file; swap-mb) */
+        extern void ios_page_file( unsigned long long *total, unsigned long long *avail );
+        unsigned long long pf_total = 0, pf_avail = 0;
+        ios_page_file( &pf_total, &pf_avail );
+        if (pf_total) { totalswap = pf_total; freeswap = pf_avail; }
     }
 #endif
     info->AvailablePages      = freeram / page_size;
